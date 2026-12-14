@@ -102,7 +102,7 @@ def main():
         card([
             ("Hackathon Radar", title_f, TEXT, 220),
             ("Every open and upcoming hackathon, one searchable list", sub_f, DIM, 320),
-            ("Built for TinyFish  ·  proof of concept", small_f, BLUE, 390),
+            ("TinyFish", small_f, BLUE, 390),
         ], 3.5),
         ui_walkthrough(),
         architecture(7),
