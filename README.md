@@ -46,6 +46,25 @@ uv pip install -p .venv ipykernel
 .venv/Scripts/python -m ipykernel install --user --name tinyfish-scout
 ```
 
+## Hackathon Radar
+
+`radar.py` pulls open and upcoming hackathons from Devpost (its public JSON API) and MLH (schema.org event markup on the season page), dedupes them, and sorts them: running events by deadline, upcoming ones by start date.
+
+```bash
+.venv/Scripts/python radar.py                      # everything
+.venv/Scripts/python radar.py --online --query ai   # plain keyword filter
+.venv/Scripts/python radar.py --online --ask "AI or machine learning hackathons with a cash prize"
+.venv/Scripts/python radar.py --json               # machine-readable
+```
+
+`--ask` hands the list to the local model, which picks the events that fit and says why. The 3B model reads requests loosely (asked for AI hackathons with cash prizes, it returns cash-prize events but not always AI ones), so narrow the list with `--query` first when precision matters.
+
+```
+ends 01-25  Twilio Voice AI Hackathon                   online                    devpost  [$30,000]
+            why: Twilio Voice AI Hackathon offers a $30,000 cash prize
+            https://twilio.devpost.com/
+```
+
 ## Limits
 
 A 3B model is fast but not very smart. On pages that put pre-releases next to stable releases (python.org/downloads), it sometimes picks the pre-release. A 7B+ model with good tool calling (qwen2.5, llama3.1:8b) is more reliable. `mistral` is not a good fit: it writes its tool calls as plain text instead of making real ones.
