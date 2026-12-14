@@ -1,0 +1,26 @@
+8 hackathons
+
+ends 12-15  QNX Global Hackathon                        online                    devpost  [$50,000]
+            why: QNX Global Hackathon offers a $50,000 cash prize
+            https://qnx.devpost.com/
+ends 12-22  Codegeist 2026: Build with context. Ship w  online                    devpost  [$120,000]
+            why: Codegeist 2026 offers a $120,000 cash prize
+            https://codegeist2026.devpost.com/
+ends 12-15  Silicon Valley Buildathon                   online                    devpost  [$500]
+            why: Silicon Valley Buildathon offers a $500 cash prize
+            https://silicon-valley-buildathon.devpost.com/
+ends 12-31  HackTheFashion Global'26                    online                    devpost  [$5,000]
+            why: HackTheFashion Global'26 offers a $5,000 cash prize
+            https://hackthefashion-global-26.devpost.com/
+ends 01-25  Twilio Voice AI Hackathon                   online                    devpost  [$30,000]
+            why: Twilio Voice AI Hackathon offers a $30,000 cash prize
+            https://twilio.devpost.com/
+ends 02-01  Build with AI - PICO Space Program          online                    devpost  [$51,000]
+            why: Build with AI - PICO Space Program offers a $51,000 cash prize
+            https://pico-space-program.devpost.com/
+2026-12-19  CodeTheCure Winter Hackathon: Advancing th  online                    devpost
+            why: CodeTheCure Winter Hackathon: Advancing the Future of Oncology offers a prize not specified
+            https://codethecure-winter-hackathon.devpost.com/
+2026-12-31  evensonarisnord                             online                    devpost  [$150]
+            why: evensonarisnord offers a $150 cash prize
+            https://evensonarisnord.devpost.com/

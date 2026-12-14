@@ -1,0 +1,20 @@
+6 hackathons
+
+ends 01-11  Open Agentic Web Challenge                  online                    devpost  [$10,000]
+            why: InnovArt 2027: Art and Technology Hack Day
+            https://cognizant-agenticweb.devpost.com/
+ends 01-12  Cloud9 x JetBrains: Sky's The Limit Hackat  online                    devpost  [$25,000]
+            why: Cloud9 x JetBrains: Sky's The Limit Hackathon 2026
+            https://cloud9.devpost.com/
+ends 01-15  Code for Humanity                           online                    devpost
+            why: Syntax Summit
+            https://code-for-humanity.devpost.com/
+ends 01-20  AWS Partnerships re:Imagined - Agents and   online                    devpost  [$40,000]
+            why: AWS Partnerships re:Imagined - Agents and Automations Hackathon
+            https://awspartnerautomation.devpost.com/
+ends 01-25  Twilio Voice AI Hackathon                   online                    devpost  [$30,000]
+            why: Twilio Voice AI Hackathon
+            https://twilio.devpost.com/
+ends 02-01  Build with AI - PICO Space Program          online                    devpost  [$51,000]
+            why: Build with AI - PICO Space Program
+            https://pico-space-program.devpost.com/

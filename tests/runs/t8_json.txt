@@ -1,0 +1,19 @@
+[
+  {
+    "name": "Creators AI Winter Challenge ",
+    "source": "devpost",
+    "start": "2026-11-19",
+    "end": "2026-12-14",
+    "dates": "Nov 19 - Dec 14, 2026",
+    "online": true,
+    "location": "Online",
+    "url": "https://creators-ai-winter-challenge.devpost.com/",
+    "status": "open",
+    "prize": "",
+    "themes": [
+      "Enterprise",
+      "Fintech",
+      "Productivity"
+    ]
+  }
+]

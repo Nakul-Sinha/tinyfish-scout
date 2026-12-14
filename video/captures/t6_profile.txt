@@ -1,0 +1,20 @@
+6 hackathons
+
+ends 12-21  Arbiter Hacks V1                            online                    devpost  [$7,800]
+            why: Beginner Friendly, Machine Learning/AI, Open Ended
+            https://arbiter-hacks-v1.devpost.com/
+ends 12-29  ConstructEd 2026                            online                    devpost  [$500]
+            why: Education, Machine Learning/AI, Open Ended
+            https://constructed-2026.devpost.com/
+ends 12-31  HackTheFashion Global'26                    online                    devpost  [$5,000]
+            why: AR/VR, Beginner Friendly, Machine Learning/AI
+            https://hackthefashion-global-26.devpost.com/
+ends 01-17  Syntax Hacks 2026                           online                    devpost
+            why: Open Ended
+            https://syntax-hacks-2026.devpost.com/
+ends 01-25  Twilio Voice AI Hackathon                   online                    devpost  [$30,000]
+            why: Machine Learning/AI, Communication, Voice skills
+            https://twilio.devpost.com/
+ends 02-15  Teens in AI Global Challenge 2027           online                    devpost
+            why: Databases, Web, Beginner Friendly
+            https://teens-in-ai.devpost.com/

@@ -1,0 +1,98 @@
+48 hackathons
+
+ends 01-02  InnovArt 2027: Art and Technology Hack Day  online                    devpost
+            https://innovart2027.devpost.com/
+ends 01-11  Open Agentic Web Challenge                  online                    devpost  [$10,000]
+            https://cognizant-agenticweb.devpost.com/
+ends 01-12  Cloud9 x JetBrains: Sky's The Limit Hackat  online                    devpost  [$25,000]
+            https://cloud9.devpost.com/
+ends 01-14  Syntax Summit                               online                    devpost
+            https://syntax-summit.devpost.com/
+ends 01-15  Code for Humanity                           online                    devpost
+            https://code-for-humanity.devpost.com/
+ends 01-17  Syntax Hacks 2026                           online                    devpost
+            https://syntax-hacks-2026.devpost.com/
+ends 01-20  AWS Partnerships re:Imagined - Agents and   online                    devpost  [$40,000]
+            https://awspartnerautomation.devpost.com/
+ends 01-25  Twilio Voice AI Hackathon                   online                    devpost  [$30,000]
+            https://twilio.devpost.com/
+ends 02-01  Build with AI - PICO Space Program          online                    devpost  [$51,000]
+            https://pico-space-program.devpost.com/
+ends 02-01  HackOut! 2027                               online                    devpost  [$3,000]
+            https://hackout-branchout.devpost.com/
+ends 02-15  Teens in AI Global Challenge 2027           online                    devpost
+            https://teens-in-ai.devpost.com/
+2026-12-19  CodeTheCure Winter Hackathon: Advancing th  online                    devpost
+            https://codethecure-winter-hackathon.devpost.com/
+2026-12-19  Cosmo Hacks 2026                            online                    devpost  [$705]
+            https://cosmohacks.devpost.com/
+2027-01-01  MACHINE AGE                                 online                    devpost  [$10,000]
+            https://machineage.devpost.com/
+2027-01-02  FrostByte                                   online                    devpost  [$73,343]
+            https://frost-byte.devpost.com/
+2027-01-08  checkpoint 1 — games for good               online                    devpost  [$15,560]
+            https://checkpoint-1.devpost.com/
+2027-01-08  Hack Canada 2027                            Toronto, Ontario          mlh    
+            https://hackcanada.org
+2027-01-08  SheHacks+ 11                                London, Ontario           mlh    
+            https://www.shehacks.ca/
+2027-01-08  CSAIC Hack-AI-Thon                          online                    devpost
+            https://csaic-hackaithon.devpost.com/
+2027-01-09  DeltaHacks                                  Hamilton, Ontario         mlh    
+            https://www.deltahacks.com/
+2027-01-09  SB Hacks XIII                               Isla Vista, CA            mlh    
+            https://sbhacks.com/
+2027-01-15  Techacks 5.0                                Rajpura, Punjab           mlh    
+            https://techacks.tech
+2027-01-15  HackStorm 3.0: Sense, Think and Act         San Francisco, Californi  devpost  [$5,200]
+            https://hackstorm3.devpost.com/
+2027-01-15  UofTHacks                                   Toronto, Ontario          mlh    
+            https://uofthacks.com/
+2027-01-15  uOttaHack 9                                 Ottawa, Ontario           mlh    
+            https://2027.uottahack.ca/
+2027-01-16  DataHacks                                   La Jolla, California      mlh    
+            https://datahacks.ds3ucsd.com
+2027-01-16  McHacks 14                                  Montreal, Quebec          mlh    
+            https://mchacks.ca/
+2027-01-16  nwHacks                                     Vancouver, British Colum  mlh    
+            https://nwhacks.io/
+2027-01-16  QWER Hacks                                  Los Angeles, CA           mlh    
+            https://www.qwerhacks.com/
+2027-01-16  HackBI X                                    Alexandria, Virginia      mlh    
+            https://hackbi.org/
+2027-01-20  Women in Data 2026                          online                    devpost  [€500]
+            https://women-in-data-2026.devpost.com/
+2027-01-22  Hoya Hacks 2027                             Healey Family Student Ce  devpost
+            https://hoya-hacks-2027.devpost.com/
+2027-01-22  Hoya Hacks                                  Washington, DC            mlh    
+            https://www.hoyahacks.com/
+2027-01-22  Boilermake XIV                              West Lafayette, Indiana   mlh    
+            https://boilermake.org/
+2027-01-22  TechNova                                    Waterloo, Ontario         mlh    
+            https://itstechnova.org/
+2027-01-25  SunnyHacks Jan 2027                         online                    devpost
+            https://sunnyhacks-jan-2027.devpost.com/
+2027-01-25  DeveloperWeek 2027 Hackathon                Santa Clara Convention C  devpost  [$11,000]
+            https://developerweek-2027-hackathon.devpost.com/
+2027-01-26  GNEC Hackathon 2027 Winter - Compete For U  online                    devpost  [$700]
+            https://gnec-hackathon-2027-winter.devpost.com/
+2027-01-27  Launchly Project Sprint                     online                    devpost  [$1,500]
+            https://launchlyapp.devpost.com/
+2027-01-29  ElleHacks                                   North York, Ontario       mlh    
+            https://ellehacks.com/
+2027-01-29  QHacks                                      Kingston, Ontario         mlh    
+            https://qhacks.io
+2027-01-29  HackHive                                    Oshawa, Ontario           mlh    
+            https://www.hackhive.ca/
+2027-01-30  H.A.R.D. Hack 2027                          University of California  devpost  [$300]
+            https://h-a-r-d-hack-2027.devpost.com/
+2027-01-30  Makeathon 9.0                               Patiala, Punjab           mlh    
+            https://makeathon9.mlsctiet.com/
+2027-01-30  TAMUhack 2027                               College Station, TX       mlh    
+            https://th27.tamuhack.org/
+2027-01-30  HackBU                                      Vestal, NY                mlh    
+            https://hackbu.org/
+2027-01-30  LeedsHack 2027                              Leeds, West Yorkshire     mlh    
+            https://leedshack.com/
+2027-01-30  Code for Change                             Gainesville, Florida      mlh    
+            https://code-4-change.com/

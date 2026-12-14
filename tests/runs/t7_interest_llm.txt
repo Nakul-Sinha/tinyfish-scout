@@ -1,0 +1,20 @@
+6 hackathons
+
+ends 12-15  QNX Global Hackathon                        online                    devpost  [$50,000]
+            why: QNX Global Hackathon offers a $50,000 prize, making it the top pick.
+            https://qnx.devpost.com/
+ends 02-01  Build with AI - PICO Space Program          online                    devpost  [$51,000]
+            why: Build with AI - PICO Space Program offers a $51,000 prize, the second-highest.
+            https://pico-space-program.devpost.com/
+ends 12-26  GenHacks                                    online                    devpost  [$CAD 1,050]
+            why: GenHacks offers a $1,050 CAD prize, a good option for those in Canada.
+            https://genhacks-open.devpost.com/
+2026-12-20  ForgeHacks December 2026                    online                    devpost  [$29,961]
+            why: ForgeHacks December 2026 offers a $29,961 prize, a significant amount for a beginner-friendly hackathon.
+            https://forgehacks-december-2026.devpost.com/
+2027-01-01  MACHINE AGE                                 online                    devpost  [$10,000]
+            why: MACHINE AGE offers a $10,000 prize, a good option for those interested in machine learning and AI.
+            https://machineage.devpost.com/
+2027-01-08  CSAIC Hack-AI-Thon                          online                    devpost
+            why: CSAIC Hack-AI-Thon offers a prize, although the amount is not specified, it is a good option for those interested in education and social good.
+            https://csaic-hackaithon.devpost.com/

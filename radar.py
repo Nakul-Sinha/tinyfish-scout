@@ -177,6 +177,8 @@ def main():
     p = argparse.ArgumentParser(description="Upcoming hackathons from Devpost and MLH")
     p.add_argument("--online", action="store_true", help="online events only")
     p.add_argument("--query", help="keywords that must appear in name, location or themes")
+    p.add_argument("--from", dest="date_from", help="only events still running on or after this date (YYYY-MM-DD)")
+    p.add_argument("--to", dest="date_to", help="only events that start on or before this date (YYYY-MM-DD)")
     p.add_argument("--ask", help="free-form request; the local LLM picks matching events")
     p.add_argument("--limit", type=int, default=25)
     p.add_argument("--json", action="store_true", help="print JSON instead of a table")
@@ -187,6 +189,10 @@ def main():
         events = [h for h in events if h.online]
     if args.query:
         events = [h for h in events if matches(h, args.query)]
+    if args.date_from:  # overlap test: the event has not ended before the window opens
+        events = [h for h in events if (h.end or h.start) >= args.date_from]
+    if args.date_to:
+        events = [h for h in events if h.start and h.start <= args.date_to]
     rows = ask(events, args.ask) if args.ask else [asdict(h) for h in events]
     rows = rows[: args.limit]
     print(json.dumps(rows, indent=2, ensure_ascii=False) if args.json else "", end="")

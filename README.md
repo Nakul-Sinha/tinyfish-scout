@@ -53,17 +53,22 @@ uv pip install -p .venv ipykernel
 ```bash
 .venv/Scripts/python radar.py                      # everything
 .venv/Scripts/python radar.py --online --query ai   # plain keyword filter
+.venv/Scripts/python radar.py --from 2027-01-01 --to 2027-01-31   # time window
 .venv/Scripts/python radar.py --online --ask "AI or machine learning hackathons with a cash prize"
 .venv/Scripts/python radar.py --json               # machine-readable
 ```
 
-`--ask` hands the list to the local model, which picks the events that fit and says why. The 3B model reads requests loosely (asked for AI hackathons with cash prizes, it returns cash-prize events but not always AI ones), so narrow the list with `--query` first when precision matters.
+`--ask` hands the list to the local model, which picks the events that fit and says why. The 3B model reads requests loosely (asked for AI hackathons with cash prizes, it returns cash-prize events but not always AI ones), so put hard constraints (dates, mode, location, keywords) in the flags and use `--ask` for soft ranking. See [TESTS.md](TESTS.md) for every case that was run and how it went.
 
 ```
 ends 01-25  Twilio Voice AI Hackathon                   online                    devpost  [$30,000]
             why: Twilio Voice AI Hackathon offers a $30,000 cash prize
             https://twilio.devpost.com/
 ```
+
+## Demo video
+
+`video/demo.mp4` (53 s) is rendered by `video/make_video.py` from real captured runs in `video/captures/`. Every terminal scene shows the exact command and the output it printed.
 
 ## Limits
 
