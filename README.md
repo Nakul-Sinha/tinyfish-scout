@@ -82,7 +82,7 @@ The `--ask` LLM picks are CLI only, since they need a local Ollama model.
 
 ## Demo video
 
-`video/demo.mp4` is a proof-of-concept video showing the TinyFish architecture and backend code plus real prototype runs. It is rendered by `video/make_video.py` from real captured runs in `video/captures/`. Every terminal scene shows the exact command and the output it printed.
+`video/demo.mp4` (39 s) walks through the Hackathon Radar web app. `video/record_ui.py` drives the running app in Chrome and screenshots every step; `video/make_video.py` adds captions plus title and architecture cards. Scout is shown as an extra feature.
 
 ## Limits
 

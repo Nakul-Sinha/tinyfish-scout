@@ -1,0 +1,34 @@
+tinyfish-scout: a web agent and hackathon radar
+Repo: https://github.com/Nakul-Sinha/tinyfish-scout
+
+WHAT IT IS
+The project has two command-line tools.
+Scout is a web agent. You give it a goal and a starting page, for example "What are the top 3 stories?" on Hacker News. It reads the page, follows links or searches when it needs to, and returns a short JSON answer with the URLs it used.
+Hackathon Radar collects open and upcoming hackathons from Devpost and MLH, removes duplicates and sorts them by date. You can filter by time window, online or in person, location and keywords. A language model can also pick events for a plain-English request such as "beginner-friendly AI hackathons" and explain each pick.
+
+WHAT TINYFISH IS
+TinyFish is a hosted web-agent service. You send it a URL and a goal in plain English. It runs a real cloud browser that clicks, types and navigates the site, streams its progress live, and returns structured results. This lets it handle sites that block simple scrapers or need JavaScript.
+
+WHERE IT USES TINYFISH
+Scout's TinyFish backend (--backend tinyfish) hands each goal to the TinyFish API, so the browsing runs in a real browser. The plan is to use it in the radar too, for listing sites that load their content with JavaScript. The backend is written and its connection to the API is verified; live runs start once the organisers provide the API key. Until then, a local fallback backend runs the prototype.
+
+TEST CASES RUN
+
+Hackathon Radar
+- Sources: Devpost + MLH, merged and deduplicated. 78 events (54 Devpost, 24 MLH; 46 online, 32 in person).
+- Time window: --from 2027-01-01 --to 2027-01-31. 48 events, all overlapping January 2027.
+- Mode: --online. Online events only, sorted by deadline.
+- Location: --query ontario. 5 in-person events (Hack Canada, SheHacks+, DeltaHacks, UofTHacks, uOttaHack).
+- Interests: --query "beginner friendly" returned 5 tagged events; --query voice returned the Twilio Voice AI Hackathon.
+- Profile: --ask "I am a first-year student and a beginner, which hackathons suit me?" returned 6 picks, mostly beginner-friendly or open-ended, each with a reason.
+- Prize: --ask "AI or machine learning hackathons with a cash prize" returned 8 picks, all with cash prizes.
+- Output: --json gives name, dates, mode, location, prize, themes and URL.
+
+Web Agent
+- "Top 3 stories right now?" on news.ycombinator.com: all 3 titles matched the live page (3 runs).
+- "Who created Rust?" with no URL: searched the web and answered Graydon Hoare.
+- TinyFish backend: built against the run-sse API, endpoint and auth verified; live runs pending the organiser API key.
+
+Known limits
+- Date and topic constraints work reliably as filters, not as free-text requests to the small local model.
+- Resource requirements (hardware, team size) are not tested; the listing sites do not publish them.
