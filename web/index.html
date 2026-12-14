@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hackathon Radar</title>
+<meta name="description" content="Open and upcoming hackathons from Devpost and MLH, in one searchable list.">
+<style>
+  /* one dark palette: everything sits on top of the lake photo */
+  :root {
+    color-scheme: dark;
+    --bg: #0d1116; --panel: rgba(16, 20, 26, 0.80); --field: rgba(10, 13, 17, 0.85); --text: #eef1f4;
+    --dim: #a9b2bc; --line: rgba(255, 255, 255, 0.12);
+    --accent: #7fb0ff; --accent-soft: rgba(127, 176, 255, 0.16); --open: #5fd394; --open-soft: rgba(95, 211, 148, 0.16);
+    --chip: rgba(255, 255, 255, 0.08);
+    --brown: #3a2516; --brown-line: #5e3d26; --brown-text: #f6ece2; --brown-dim: #c7a98e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  /* a fixed layer instead of background-attachment: fixed, which mobile Safari ignores */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(8, 11, 15, 0.35) 0%, rgba(8, 11, 15, 0.70) 45%, rgba(8, 11, 15, 0.88) 100%),
+      url("bg.jpg") center / cover no-repeat; }
+  header { max-width: 1040px; margin: 0 auto; padding: 56px 16px 12px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55); }
+  h1 { margin: 0; font-size: 36px; letter-spacing: -0.01em; }
+  header p { margin: 6px 0 0; color: #e3e8ee; }
+  main { max-width: 1040px; margin: 0 auto; padding: 16px; }
+  .filters { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 10px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--dim); }
+  input, select { font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; min-width: 0; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #q { background: var(--brown); border-color: var(--brown-line); color: var(--brown-text); }
+  #q::placeholder { color: var(--brown-dim); }
+  #q:focus { outline-color: #b07a4f; }
+  .dates { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  .dates label { flex: 0 1 180px; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .status { display: flex; justify-content: space-between; color: #d5dce3; font-size: 13px; margin: 14px 2px 8px; gap: 8px; flex-wrap: wrap;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+  .list { display: grid; gap: 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .card h2 { margin: 0; font-size: 16px; }
+  .card h2 a { color: var(--text); text-decoration: none; }
+  .card h2 a:hover { color: var(--accent); text-decoration: underline; }
+  .meta { color: var(--dim); font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .right { text-align: right; display: flex; flex-direction: column; align-items: end; gap: 6px; }
+  .prize { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .badge.open { background: var(--open-soft); color: var(--open); }
+  .chips { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .chip { font-size: 12px; background: var(--chip); color: var(--dim); padding: 2px 8px; border-radius: 6px; }
+  .empty { text-align: center; color: var(--dim); padding: 48px 16px; }
+  footer { max-width: 1040px; margin: 0 auto; padding: 24px 16px 40px; color: var(--dim); font-size: 13px; }
+  footer a { color: var(--accent); }
+  @media (max-width: 720px) {
+    .filters { grid-template-columns: 1fr 1fr; }
+    .filters .search { grid-column: 1 / -1; }
+    .card { grid-template-columns: 1fr; }
+    .right { text-align: left; align-items: start; flex-direction: row; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hackathon Radar</h1>
+  <p>Open and upcoming hackathons from Devpost and MLH, in one searchable list.</p>
+</header>
+<main>
+  <section class="filters" aria-label="Filters">
+    <label class="search">Search name, place or theme
+      <input id="q" type="search" placeholder="e.g. ai, beginner friendly, toronto">
+    </label>
+    <label>Mode
+      <select id="mode"><option value="">All</option><option value="online">Online</option><option value="inperson">In person</option></select>
+    </label>
+    <label>Status
+      <select id="status"><option value="">All</option><option value="open">Running now</option><option value="upcoming">Upcoming</option></select>
+    </label>
+    <label>Source
+      <select id="source"><option value="">All</option><option value="devpost">Devpost</option><option value="mlh">MLH</option></select>
+    </label>
+    <label>Sort
+      <select id="sort"><option value="date">Soonest first</option><option value="prize">Biggest prize (USD)</option></select>
+    </label>
+    <div class="dates">
+      <label>Running on or after<input id="from" type="date"></label>
+      <label>Starting on or before<input id="to" type="date"></label>
+      <button id="reset" type="button">Reset filters</button>
+    </div>
+  </section>
+  <div class="status"><span id="count">Loading hackathons…</span><span id="fetched"></span></div>
+  <section class="list" id="list" aria-live="polite"></section>
+</main>
+<footer>
+  Data from the <a href="https://devpost.com/hackathons">Devpost</a> listings API and the
+  <a href="https://mlh.io">MLH</a> season page, refreshed every 30 minutes.
+  Part of tinyfish-scout.
+</footer>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const fields = ["q", "mode", "status", "source", "sort", "from", "to"];
+  let events = [];
+
+  const today = new Date().toISOString().slice(0, 10);
+  // amounts come in mixed currencies; rank plain-dollar prizes, others sort after them
+  const prizeValue = (p) => /^\$\s*[\d,]/.test(p || "") ? Number(p.replace(/[^0-9.]/g, "")) || 0 : -1;
+  const fmt = (iso) => iso ? new Date(iso + "T00:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "?";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function matches(e, f) {
+    if (f.q) {
+      const blob = [e.name, e.location, ...(e.themes || [])].join(" ").toLowerCase();
+      if (!f.q.toLowerCase().split(/\s+/).every((w) => blob.includes(w))) return false;
+    }
+    if (f.mode === "online" && !e.online) return false;
+    if (f.mode === "inperson" && e.online) return false;
+    if (f.status && e.status !== f.status) return false;
+    if (f.source && e.source !== f.source) return false;
+    if (f.from && (e.end || e.start) < f.from) return false;
+    if (f.to && (!e.start || e.start > f.to)) return false;
+    return true;
+  }
+
+  function card(e) {
+    const when = e.status === "open"
+      ? `Running now · ends ${fmt(e.end)}`
+      : `${fmt(e.start)}${e.end && e.end !== e.start ? " to " + fmt(e.end) : ""}`;
+    const chips = (e.themes || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("");
+    return `<article class="card">
+      <div>
+        <h2><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name.trim())}</a></h2>
+        <div class="meta"><span>${esc(when)}</span><span>${e.online ? "Online" : esc(e.location || "In person")}</span><span>${e.source === "mlh" ? "MLH" : "Devpost"}</span></div>
+      </div>
+      <div class="right">
+        <span class="badge ${e.status === "open" ? "open" : ""}">${e.status === "open" ? "Open" : "Upcoming"}</span>
+        ${e.prize ? `<span class="prize">${esc(e.prize)}</span>` : ""}
+      </div>
+      ${chips ? `<div class="chips">${chips}</div>` : ""}
+    </article>`;
+  }
+
+  function render() {
+    const f = Object.fromEntries(fields.map((k) => [k, $(k).value.trim()]));
+    const shown = events.filter((e) => matches(e, f));
+    if (f.sort === "prize") shown.sort((a, b) => prizeValue(b.prize) - prizeValue(a.prize));
+    else shown.sort((a, b) => ((a.start > today ? a.start : today) + a.end).localeCompare((b.start > today ? b.start : today) + b.end));
+    $("count").textContent = `${shown.length} of ${events.length} hackathons`;
+    $("list").innerHTML = shown.length ? shown.map(card).join("") : `<p class="empty">No hackathons match these filters.</p>`;
+    try { localStorage.setItem("radar-filters", JSON.stringify(f)); } catch {}
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("radar-filters") || "{}");
+    for (const k of fields) if (saved[k]) $(k).value = saved[k];
+  } catch {}
+
+  fields.forEach((k) => $(k).addEventListener("input", render));
+  $("reset").addEventListener("click", () => { fields.forEach((k) => ($(k).value = k === "sort" ? "date" : "")); render(); });
+
+  fetch("/api/hackathons")
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((data) => {
+      events = data.events;
+      $("fetched").textContent = "Updated " + new Date(data.fetched_at).toLocaleString();
+      render();
+    })
+    .catch((err) => { $("count").textContent = "Could not load hackathons (" + err.message + "). Try refreshing."; });
+</script>
+</body>
+</html>

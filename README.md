@@ -69,6 +69,17 @@ ends 01-25  Twilio Voice AI Hackathon                   online                  
             https://twilio.devpost.com/
 ```
 
+## Web app
+
+`web/` is a small site for the radar, deployed on Vercel at https://hackathon-radar-iota.vercel.app
+
+- `web/api/hackathons.py` is a Vercel Python function that runs the radar collectors and returns JSON, cached at the edge for 30 minutes.
+- `web/index.html` searches, filters (mode, status, source, date window) and sorts that list in the browser.
+- `web/api/_radar.py` is a copy of `radar.py` so the function deploys on its own. Refresh it with `cp radar.py web/api/_radar.py`.
+- Run it locally with `.venv/Scripts/python web/dev_server.py` and open http://localhost:8787.
+
+The `--ask` LLM picks are CLI only, since they need a local Ollama model.
+
 ## Demo video
 
 `video/demo.mp4` is a proof-of-concept video showing the TinyFish architecture and backend code plus real prototype runs. It is rendered by `video/make_video.py` from real captured runs in `video/captures/`. Every terminal scene shows the exact command and the output it printed.

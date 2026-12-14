@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "functions": {
+    "api/hackathons.py": { "includeFiles": "api/_radar.py", "maxDuration": 30 }
+  }
+}
