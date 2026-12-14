@@ -10,6 +10,8 @@ Every case below was run on 2026-12-14 against live sites, with Ollama `llama3.2
 | S2 | Same, with the start page preloaded (several runs) | 3.16 (a pre-release) in most runs; the true answer was 3.15.3 | Fail: the 3B model confuses pre-release with stable |
 | S3 | Same, with `SCOUT_MODEL=mistral` | Wrote tool calls as plain text and invented page contents | Fail: mistral does not do real tool calls in Ollama |
 | S4 | "What are the titles of the top 3 stories right now?" `--url news.ycombinator.com` (3 runs) | All 3 titles matched the live page; one run listed an unrelated source | Pass |
+| S6 | `--backend tinyfish` with no key | Clear local error asking for `TINYFISH_API_KEY` | Pass |
+| S7 | Live TinyFish endpoint with no key | HTTP 401 `MISSING_API_KEY`, matching the docs | Pass (confirms the URL and auth header) |
 | S5 | "Who created the Rust programming language?" (no URL, search first) | Graydon Hoare | Pass |
 
 ## Hackathon Radar (`radar.py`)
@@ -30,4 +32,4 @@ Every case below was run on 2026-12-14 against live sites, with Ollama `llama3.2
 
 **Takeaway:** hard constraints (dates, mode, location, keywords) belong in the deterministic filters. The 3B model is useful for soft ranking ("suits a beginner") but not for constraints. A 7B+ tool-calling model should do better on R5, R7 and S2. That has not been tested here.
 
-Not tested: a user profile or resume as input (there is no such flag), resource requirements such as hardware or team size (the sources do not expose them), and sources beyond Devpost and MLH.
+Not tested: a live TinyFish run (waiting on the organiser key), a user profile or resume as input (there is no such flag), resource requirements such as hardware or team size (the sources do not expose them), and sources beyond Devpost and MLH.

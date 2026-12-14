@@ -52,30 +52,40 @@ def card(lines, seconds):
     return [img] * int(seconds * FPS)
 
 
-def diagram(seconds):
+def tinyfish_diagram(seconds):
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    centered(d, 60, "How the web agent works", title_f, TEXT)
-    boxes = [("START", 90), ("agent", 330), ("tools", 570), ("report", 810), ("END", 1050)]
-    y = 300
-    for label, x in boxes:
-        color = BLUE if label in ("agent", "tools", "report") else DIM
-        d.rounded_rectangle((x, y, x + 150, y + 70), radius=14, outline=color, width=3, fill=PANEL)
-        tw = d.textlength(label, font=sub_f)
-        d.text((x + 75 - tw / 2, y + 16), label, font=sub_f, fill=TEXT)
-    for x0, x1 in [(240, 330), (480, 570), (720, 810), (960, 1050)]:
-        d.line((x0 + 4, y + 35, x1 - 6, y + 35), fill=DIM, width=3)
-        d.polygon([(x1 - 6, y + 28), (x1 - 6, y + 42), (x1, y + 35)], fill=DIM)
-    d.arc((405, 380, 645, 470), 0, 180, fill=AMBER, width=3)  # tools -> agent loop
-    d.text((470, 475), "loop until enough evidence", font=small_f, fill=AMBER)
-    notes = [
-        "agent: llama3.2 via Ollama, with tool calling",
-        "tools: web_search (DuckDuckGo) + open_page (reads text and links)",
-        "report: JSON mode, answers only from pages it actually read",
+    centered(d, 50, "Architecture", title_f, TEXT)
+    rows = [
+        (230, [("goal + start URL", 70, 280), ("TinyFish Web Agent", 470, 340), ("answer + sources", 930, 280)], BLUE),
+        (430, [("Devpost + MLH", 70, 280), ("filters + LLM picks", 470, 340), ("ranked hackathons", 930, 280)], GREEN),
     ]
-    for i, n in enumerate(notes):
-        centered(d, 560 + i * 34, n, small_f, DIM)
+    for y, boxes, color in rows:
+        for i, (label, x, w) in enumerate(boxes):
+            d.rounded_rectangle((x, y, x + w, y + 80), radius=14, outline=color, width=3, fill=PANEL)
+            tw = d.textlength(label, font=sub_f)
+            d.text((x + w / 2 - tw / 2, y + 20), label, font=sub_f, fill=TEXT)
+            if i < 2:
+                x0, x1 = x + w + 6, boxes[i + 1][1] - 8
+                d.line((x0, y + 40, x1, y + 40), fill=DIM, width=3)
+                d.polygon([(x1, y + 33), (x1, y + 47), (x1 + 7, y + 40)], fill=DIM)
+    centered(d, 320, "web agent: TinyFish drives a real browser via the run-sse API (live progress + result)", small_f, DIM)
+    centered(d, 520, "hackathon radar: TinyFish planned for JS-heavy listing sites", small_f, DIM)
+    centered(d, 610, "Proof of concept: TinyFish backend is in the code; live runs start when the organiser key arrives.", small_f, AMBER)
+    centered(d, 645, "Runs shown next use the local fallback backend.", small_f, AMBER)
     return [img] * int(seconds * FPS)
+
+
+def code(path, start, count, caption, seconds=7):
+    lines = Path(path).read_text(encoding="utf-8").splitlines()
+    i = next(n for n, l in enumerate(lines) if l.startswith(start))
+    body = [(l, BLUE if l.lstrip().startswith(("def ", "with ", "for ", "if ", "elif ", "return")) else TEXT, False)
+            for l in lines[i:i + count]]
+    frames, shown = [], []
+    for row in body:
+        shown.append(row)
+        frames += [terminal_frame(Path(path).name, list(shown), caption)] * 2
+    return frames + [terminal_frame(Path(path).name, list(shown), caption)] * int(seconds * FPS)
 
 
 def terminal_frame(title, lines, caption, cursor=False):
@@ -130,15 +140,19 @@ def terminal(command, capture, caption, title="tinyfish-scout", hold=3.0):
 def main():
     scenes = [
         card([
-            ("tinyfish-scout", title_f, TEXT, 230),
-            ("A tiny local web agent + a hackathon radar", sub_f, DIM, 330),
-            ("LangGraph  ·  Ollama llama3.2  ·  no API keys, runs on a laptop GPU", small_f, BLUE, 400),
-        ], 3.5),
-        diagram(6),
+            ("tinyfish-scout", title_f, TEXT, 220),
+            ("A web agent + hackathon radar, built for TinyFish", sub_f, DIM, 320),
+            ("Proof of concept  ·  TinyFish integration ready, live runs pending organiser API key", small_f, BLUE, 390),
+        ], 4),
+        tinyfish_diagram(8),
+        code(
+            Path(__file__).parent.parent / "scout.py", "def run_tinyfish", 23,
+            "The TinyFish backend: stream progress events, return the COMPLETE result",
+        ),
         terminal(
             'python scout.py "What are the titles of the top 3 stories right now?" --url https://news.ycombinator.com',
             "scout_hn.txt",
-            "Goal + start URL in, grounded JSON out (matched the live page)",
+            "Prototype run (local fallback backend): titles matched the live page",
         ),
         card([
             ("Hackathon Radar", title_f, TEXT, 230),
@@ -160,9 +174,9 @@ def main():
             hold=4,
         ),
         card([
-            ("github.com/Nakul-Sinha/tinyfish-scout", sub_f, TEXT, 280),
-            ("scout.py  ·  radar.py  ·  demo.ipynb", small_f, DIM, 340),
-            ("Built with LangGraph and Ollama", small_f, BLUE, 390),
+            ("github.com/Nakul-Sinha/tinyfish-scout", sub_f, TEXT, 260),
+            ("scout.py  ·  radar.py  ·  demo.ipynb", small_f, DIM, 320),
+            ("Next: switch to  --backend tinyfish  and record live runs once the key arrives", small_f, BLUE, 380),
         ], 3.5),
     ]
     out = HERE / "demo.mp4"

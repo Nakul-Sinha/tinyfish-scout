@@ -1,9 +1,12 @@
 """Web Scout: a tiny web agent. Give it a goal (and optionally a starting URL),
 it searches, reads pages, follows links and returns a JSON answer.
 
-Runs fully local: LangGraph ReAct loop + an Ollama model, no API keys.
+Two backends:
+  tinyfish  TinyFish Web Agent API drives a real browser (needs TINYFISH_API_KEY)
+  local     LangGraph loop + an Ollama model, used until the TinyFish key is available
 
     python scout.py "Find the latest Python release version" --url https://www.python.org
+    python scout.py "..." --url https://... --backend tinyfish
 """
 
 import argparse
@@ -11,6 +14,7 @@ import json
 import os
 import re
 import sys
+from urllib.parse import quote_plus
 
 import httpx
 from bs4 import BeautifulSoup
@@ -21,6 +25,7 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
 MODEL = os.getenv("SCOUT_MODEL", "llama3.2")
+TINYFISH_URL = "https://agent.tinyfish.ai/v1/automation/run-sse"
 PAGE_CHARS = 4000
 HEADERS = {"User-Agent": "Mozilla/5.0 (WebScout; +https://github.com/Nakul-Sinha/tinyfish-scout)"}
 
@@ -127,13 +132,47 @@ def run(goal: str, url: str | None = None, max_steps: int = 12, verbose: bool = 
     return parse_result(final)
 
 
+def run_tinyfish(goal: str, url: str | None = None, verbose: bool = True) -> dict:
+    """Hand the goal to TinyFish's hosted browser agent and stream its progress."""
+    key = os.getenv("TINYFISH_API_KEY")
+    if not key:
+        raise SystemExit("TINYFISH_API_KEY is not set. Get a key at agent.tinyfish.ai/api-keys or use --backend local.")
+    # TinyFish needs a start page; without one, begin from a search results page
+    url = url or f"https://duckduckgo.com/html/?q={quote_plus(goal)}"
+    body = {"url": url, "goal": f"{goal}. Return JSON with keys answer and sources (list of URLs)."}
+    with httpx.stream("POST", TINYFISH_URL, headers={"X-API-Key": key}, json=body, timeout=600) as r:
+        if r.status_code != 200:
+            r.read()
+            raise SystemExit(f"TinyFish returned HTTP {r.status_code}: {r.text[:300]}")
+        for line in r.iter_lines():
+            if not line.startswith("data: "):
+                continue
+            event = json.loads(line[6:])
+            kind = event.get("type")
+            if verbose and kind == "STREAMING_URL":
+                print(f"  live browser: {event['streaming_url']}", file=sys.stderr)
+            elif verbose and kind == "PROGRESS":
+                print(f"  -> {event.get('purpose', '')}", file=sys.stderr)
+            elif kind == "COMPLETE":
+                if event.get("status") != "COMPLETED":
+                    raise SystemExit(f"TinyFish run {event.get('status')}: {event.get('error') or event.get('help_message')}")
+                result = event.get("result") or {}
+                return result if "answer" in result else {"answer": result, "sources": [url]}
+    raise SystemExit("TinyFish stream ended without a COMPLETE event")
+
+
 def main():
     p = argparse.ArgumentParser(description="Tiny local web agent")
     p.add_argument("goal")
     p.add_argument("--url", help="page to start from")
-    p.add_argument("--steps", type=int, default=12, help="max agent steps")
+    p.add_argument("--steps", type=int, default=12, help="max agent steps (local backend)")
+    p.add_argument("--backend", choices=["local", "tinyfish"], default=os.getenv("SCOUT_BACKEND", "local"))
     args = p.parse_args()
-    print(json.dumps(run(args.goal, args.url, args.steps), indent=2, ensure_ascii=False))
+    if args.backend == "tinyfish":
+        result = run_tinyfish(args.goal, args.url)
+    else:
+        result = run(args.goal, args.url, args.steps)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

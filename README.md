@@ -2,7 +2,10 @@
 
 A tiny web agent. Give it a goal (and optionally a starting URL). It searches, opens pages, follows links, and returns a JSON answer with sources.
 
-It started as a TinyFish project. TinyFish needs an account and credits, so this version does the same job (goal + URL in, structured answer out) with LangGraph and a local Ollama model. It needs no API keys and costs nothing to run.
+Built for TinyFish. `scout.py` has two backends:
+
+- `--backend tinyfish` sends the goal and start URL to the TinyFish Web Agent API (`/v1/automation/run-sse`), streams its progress and returns the `COMPLETE` result. It needs `TINYFISH_API_KEY`. The key comes from the organisers, so this path has not had a live run yet. The endpoint and the missing-key error were checked against the live API.
+- `--backend local` (default) does the same job with a LangGraph loop and a local Ollama model. All runs in `TESTS.md` and the demo video use this backend.
 
 ## How it works
 
@@ -68,7 +71,7 @@ ends 01-25  Twilio Voice AI Hackathon                   online                  
 
 ## Demo video
 
-`video/demo.mp4` (53 s) is rendered by `video/make_video.py` from real captured runs in `video/captures/`. Every terminal scene shows the exact command and the output it printed.
+`video/demo.mp4` is a proof-of-concept video showing the TinyFish architecture and backend code plus real prototype runs. It is rendered by `video/make_video.py` from real captured runs in `video/captures/`. Every terminal scene shows the exact command and the output it printed.
 
 ## Limits
 
